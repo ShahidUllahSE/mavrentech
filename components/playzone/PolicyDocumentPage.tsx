@@ -1,12 +1,12 @@
 "use client";
 
 import "@/styles/playzone.css";
+import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowLeft, Menu } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PolicyAccordionList } from "@/components/playzone/PolicyAccordion";
-import { PlayzoneFooterMark, PlayzoneTextLogo } from "@/components/playzone/PlayzoneTextLogo";
+import { PlayzoneFooterMark } from "@/components/playzone/PlayzoneTextLogo";
 import { PlayzonePolicyMenu } from "@/components/playzone/PlayzonePolicyMenu";
 import { PolicyIcon } from "@/components/playzone/PolicyIcon";
 import type { PolicyFeaturePill, PolicySection } from "@/lib/playzone/policy-types";
@@ -17,44 +17,16 @@ const GRADIENT_SECOND =
 const FONT_STACK = "Inter, system-ui, -apple-system, sans-serif";
 
 type PolicyDocumentPageProps = {
-  /** White text before gradient word, include trailing space (e.g. `Terms & `) */
   titleLine1: string;
-  /** Gradient word (e.g. Conditions) — not italic on reference */
   titleLine2: string;
   description: string;
   featurePills: PolicyFeaturePill[];
   sections: PolicySection[];
-  /** Reference terms page opens refund (section 10) by default */
   defaultOpenId?: string | null;
-  /** Privacy reference has no per-section id / hash anchors */
   sectionAnchors?: boolean;
+  heroImageSrc: string;
+  footerUpdated?: string;
 };
-
-function FeaturePills({ pills }: { pills: PolicyFeaturePill[] }) {
-  return (
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 lg:gap-8 mt-6 sm:mt-8 mb-2 w-full">
-      {pills.map((pill) => (
-        <div
-          key={pill.title}
-          className="flex flex-col items-center text-center rounded-2xl bg-white/[0.03] border border-white/[0.06] px-3 py-4 sm:py-5 lg:px-4"
-        >
-          <div
-            className={`w-11 h-11 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-full ${pill.bg} border-2 ${pill.ring} ${pill.glow} flex items-center justify-center mb-2.5`}
-          >
-            <PolicyIcon
-              name={pill.icon}
-              className={`w-5 h-5 sm:w-6 sm:h-6 lg:w-7 lg:h-7 ${pill.iconClass}`}
-            />
-          </div>
-          <h3 className="text-[11px] sm:text-sm lg:text-base font-bold text-white leading-tight">{pill.title}</h3>
-          <p className="text-[10px] sm:text-xs lg:text-[13px] text-gray-500 mt-1 leading-snug max-w-[160px]">
-            {pill.desc}
-          </p>
-        </div>
-      ))}
-    </div>
-  );
-}
 
 export function PolicyDocumentPage({
   titleLine1,
@@ -64,12 +36,11 @@ export function PolicyDocumentPage({
   sections,
   defaultOpenId = null,
   sectionAnchors = true,
+  heroImageSrc,
+  footerUpdated = "December 2026",
 }: PolicyDocumentPageProps) {
-  const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [openId, setOpenId] = useState<string | null>(defaultOpenId);
-
-  const updatedLabel = new Date().toLocaleString("en-US", { month: "long", year: "numeric" });
 
   useEffect(() => {
     if (!sectionAnchors) return;
@@ -81,78 +52,149 @@ export function PolicyDocumentPage({
         document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "center" });
       }, 100);
     };
-    syncHash();
+    if (window.location.hash) {
+      syncHash();
+    }
     window.addEventListener("hashchange", syncHash);
     return () => window.removeEventListener("hashchange", syncHash);
   }, [sections, sectionAnchors]);
 
   return (
     <div
-      className="min-h-screen w-full bg-[#050614] text-white flex flex-col font-sans antialiased"
+      className="pz-policy-root min-h-screen w-full bg-[#050814] text-white flex flex-col font-sans antialiased overflow-x-hidden relative"
       style={{ fontFamily: FONT_STACK }}
     >
-      <header className="relative z-30 w-full px-4 sm:px-6 pt-4 sm:pt-5 pb-2">
-        <div className="relative max-w-6xl mx-auto flex items-center justify-center min-h-[52px]">
-          <button
-            type="button"
-            onClick={() => router.back()}
-            className="absolute left-0 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0a0e22] border border-[#00D2FF]/55 hover:border-[#00D2FF] flex items-center justify-center text-white transition shadow-[0_0_12px_rgba(0,210,255,0.25)] cursor-pointer"
-            title="Go back"
-            aria-label="Go back"
-          >
-            <ArrowLeft className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={2} aria-hidden />
-          </button>
-          <Link href="/" className="flex flex-col items-center text-center">
-            <PlayzoneTextLogo size="header" />
-          </Link>
-          <button
-            type="button"
-            onClick={() => setMenuOpen(true)}
-            className="absolute right-0 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition cursor-pointer"
-            aria-label="Open Menu"
-          >
-            <Menu className="w-4 h-4" aria-hidden />
-          </button>
+      {/* Full-width Hero Banner + Header (header max-w-6xl & content max-w-4xl to match /faq) */}
+      <div className="relative w-full min-h-[310px] sm:h-[360px] lg:h-[400px] flex flex-col justify-between">
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <Image
+            alt="PlayZone Gaming"
+            src={heroImageSrc}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute bottom-0 left-0 right-0 h-24 sm:h-28 bg-gradient-to-b from-transparent to-[#050814]" />
         </div>
-      </header>
 
-      <main className="flex-1 w-full pb-10">
-        <section className="relative w-full max-w-6xl mx-auto px-4 sm:px-8 lg:px-10 pt-4 sm:pt-8 pb-2 sm:pb-6">
-          <div className="flex flex-col items-center text-center lg:items-start lg:text-left w-full">
-            <h1 className="text-[28px] sm:text-[40px] lg:text-[52px] font-black tracking-tight leading-[1.12] w-full">
-              <span className="text-white">{titleLine1}</span>
+        <header className="relative z-20 w-full px-4 sm:px-6 pt-4 pb-4">
+          <div className="max-w-6xl mx-auto flex items-center justify-between">
+            <Link
+              href="/"
+              className="w-9 h-9 rounded-full bg-black/30 backdrop-blur-sm border border-white/20 flex items-center justify-center shrink-0 hover:bg-black/50 transition-colors"
+              aria-label="Go back"
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="15,18 9,12 15,6" />
+              </svg>
+            </Link>
+
+            <Link className="flex flex-col items-center group" href="/">
+              <div className="text-xl sm:text-2xl font-black tracking-wider leading-none text-white">
+                PLAY
+                <span
+                  className="italic ml-0.5"
+                  style={{
+                    background: GRADIENT_SECOND,
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                  }}
+                >
+                  ZONE
+                </span>
+              </div>
+              <span className="text-[9px] sm:text-[10px] text-gray-300 font-medium tracking-wide mt-1">
+                Play Instantly. No Downloads. Just Fun.
+              </span>
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen(true)}
+              className="w-9 h-9 rounded-full bg-black/30 backdrop-blur-sm border border-white/20 flex items-center justify-center shrink-0 hover:bg-black/50 transition-colors cursor-pointer text-white"
+              aria-label="Open Menu"
+            >
+              <Menu className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </header>
+
+        <div className="relative z-10 w-full px-4 sm:px-6 pt-16 sm:pt-20 pb-8 sm:pb-10">
+          <div className="max-w-4xl mx-auto">
+            <h1 className="text-[36px] sm:text-[42px] font-bold tracking-tight leading-[1.12] drop-shadow-lg">
+              <span className="text-white block">{titleLine1.trim()}</span>
               <span
                 style={{
                   background: GRADIENT_SECOND,
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                 }}
+                className="italic block"
               >
                 {titleLine2}
               </span>
             </h1>
-            <p className="text-[13px] sm:text-[15px] lg:text-base text-gray-300 mt-2.5 sm:mt-4 leading-relaxed max-w-2xl lg:max-w-3xl">
+            <p className="text-[13px] sm:text-[14px] text-gray-300 mt-3 leading-relaxed max-w-[85%] drop-shadow">
               {description}
             </p>
           </div>
+        </div>
+      </div>
 
-          <FeaturePills pills={featurePills} />
-        </section>
+      {/* Main Content: 4 Feature Pills + Single-Column Accordions + Footer (max-w-4xl to match /faq) */}
+      <main className="relative z-10 flex-1 w-full pb-20">
+        <div className="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-2 pb-6">
+          <div className="flex items-start justify-between gap-2 mb-8">
+            {featurePills.map((pill) => (
+              <div
+                key={pill.title}
+                className="flex flex-col items-center text-center flex-1 group cursor-default"
+              >
+                <div
+                  className={`w-[58px] h-[58px] sm:w-[64px] sm:h-[64px] rounded-full ${pill.bg} border-[1.5px] ${pill.ring} ${pill.glow} flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-105`}
+                >
+                  <PolicyIcon
+                    name={pill.icon}
+                    className={`w-6 h-6 ${pill.iconClass}`}
+                    strokeWidth={1.5}
+                  />
+                </div>
+                <h3 className="text-[10px] sm:text-[12px] font-semibold text-white leading-tight">
+                  {pill.title}
+                </h3>
+                <p className="text-[9px] sm:text-[11px] text-gray-400 mt-0.5 leading-snug font-light">
+                  {pill.desc}
+                </p>
+              </div>
+            ))}
+          </div>
 
-        <div className="max-w-6xl mx-auto px-4 sm:px-8 lg:px-10">
-          <section className="space-y-2.5 sm:space-y-3 mt-4 sm:mt-6">
+          <div className="space-y-3">
             <PolicyAccordionList
               sections={sections}
               openId={openId}
               onOpenId={setOpenId}
               sectionAnchors={sectionAnchors}
             />
-          </section>
+          </div>
+        </div>
 
+        <div className="w-full max-w-4xl mx-auto px-4 sm:px-6">
           <div className="mt-10 sm:mt-12 text-center pb-4 flex flex-col items-center border-t border-white/[0.05] pt-8">
             <PlayzoneFooterMark />
             <p className="text-[11px] text-gray-500 mt-1.5 max-w-sm">
-              Last updated {updatedLabel}. Questions? Contact support@playzone.pk
+              Last updated {footerUpdated}. Questions? Contact support@playzone.pk
             </p>
           </div>
         </div>

@@ -13,14 +13,28 @@ export function getWeb3FormsAccessKey(): string | undefined {
 
 export function buildWeb3FormsBody(input: Web3FormsSubmitInput, accessKey: string) {
   const topic = input.topic.trim() || "Website enquiry";
+  const name = input.name.trim();
+  const email = input.email.trim();
+  const message = input.message.trim();
   return {
     access_key: accessKey,
-    name: input.name,
-    email: input.email,
+    name,
+    email,
+    topic,
     subject: `Mavren website: ${topic}`,
-    message: input.message,
+    /** Full copy for the team inbox (Web3Forms lists all fields in the notification email). */
+    message: [
+      "New contact form submission — mavrentech.com",
+      "",
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Topic: ${topic}`,
+      "",
+      "Message:",
+      message,
+    ].join("\n"),
     from_name: "Mavren website",
-    replyto: input.email,
+    replyto: email,
   };
 }
 

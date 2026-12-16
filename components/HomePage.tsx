@@ -424,7 +424,9 @@ export function HomePage() {
       return;
     }
 
-    setContactMsg("Thank you — your message was sent. We will get back to you soon.");
+    setContactMsg(
+      `Thank you — your message was sent to our team at ${CONTACT_EMAIL}. We will reply to the email address you provided.`,
+    );
     f.reset();
   };
 

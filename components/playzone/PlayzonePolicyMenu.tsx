@@ -10,6 +10,7 @@ import {
   Info,
   Lock,
   LogIn,
+  Mail,
   X,
 } from "lucide-react";
 import { useEffect } from "react";
@@ -225,6 +226,16 @@ export function PlayzonePolicyMenu({ open, onClose }: PlayzonePolicyMenuProps) {
                 hoverText="group-hover:text-cyan-200"
                 iconBox="bg-[#0c1e34] border-cyan-500/25 text-cyan-400"
                 icon={<Lock className="w-5 h-5 text-cyan-400 stroke-[2.2]" />}
+                onNavigate={close}
+              />
+
+              <MenuTile
+                href="/#contact"
+                label="Contact Us"
+                hoverBorder="hover:border-[#a855f7]/30"
+                hoverText="group-hover:text-purple-200"
+                iconBox="bg-[#1a1240] border-[#a855f7]/25 text-[#c084fc]"
+                icon={<Mail className="w-5 h-5 text-[#c084fc] stroke-[2.2]" />}
                 onNavigate={close}
               />
             </div>

@@ -34,7 +34,7 @@ export function PlayzoneTextLogo({
           ZONE
         </span>
       </div>
-      <span className={tagline}>Play Instantly. No Downloads. Just Fun.</span>
+      <span className={tagline}>Play instantly. No downloads. Just fun.</span>
     </div>
   );
 }

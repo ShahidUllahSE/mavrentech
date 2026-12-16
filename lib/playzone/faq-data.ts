@@ -117,4 +117,5 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-export const FAQ_INITIAL_VISIBLE = 6;
+/** Reference /faq shows full list (14 items) without “show more”. */
+export const FAQ_INITIAL_VISIBLE = 14;
