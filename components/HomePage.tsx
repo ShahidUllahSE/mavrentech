@@ -131,8 +131,9 @@ export function HomePage() {
   const [carouselHold, setCarouselHold] = useState(false);
   const [policyOpen, setPolicyOpen] = useState(false);
   const [contactMsg, setContactMsg] = useState(
-    "This opens your email app with the message ready to send.",
+    "Fill in the form and we will email our team at info@mavrentech.com.",
   );
+  const [contactSending, setContactSending] = useState(false);
   const [statsVisible, setStatsVisible] = useState(false);
 
   const achievements = useRef<Record<string, boolean>>({});
@@ -384,20 +385,47 @@ export function HomePage() {
     setTimeout(() => setCarouselHold(false), 1200);
   };
 
-  const onContactSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const onContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (contactSending) return;
     const f = e.currentTarget;
     const name = (f.elements.namedItem("name") as HTMLInputElement).value.trim();
-    const email = (f.elements.namedItem("email") as HTMLInputElement).value;
-    const subject = (f.elements.namedItem("subject") as HTMLInputElement).value;
+    const email = (f.elements.namedItem("email") as HTMLInputElement).value.trim();
+    const subject = (f.elements.namedItem("subject") as HTMLInputElement).value.trim();
     const message = (f.elements.namedItem("message") as HTMLTextAreaElement).value.trim();
-    if (!name || !f.checkValidity() || !message) {
+    const website = (f.elements.namedItem("website") as HTMLInputElement).value;
+
+    if (!f.checkValidity() || !name || !message) {
       setContactMsg("Please add your name, a valid email and a message.");
       return;
     }
-    const body = encodeURIComponent(`${message}\n\n${name} (${email})`);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject || "Website enquiry")}&body=${body}`;
-    setContactMsg("Opening your email app…");
+
+    setContactSending(true);
+    setContactMsg("Sending…");
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, subject, message, website }),
+      });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+
+      if (!res.ok) {
+        setContactMsg(
+          data.error ||
+            `Something went wrong. Please email us directly at ${CONTACT_EMAIL}.`,
+        );
+        return;
+      }
+
+      setContactMsg("Thank you — your message was sent. We will get back to you soon.");
+      f.reset();
+    } catch {
+      setContactMsg(`Network error. Please try again or email ${CONTACT_EMAIL}.`);
+    } finally {
+      setContactSending(false);
+    }
   };
 
   useEffect(() => {
@@ -847,8 +875,12 @@ export function HomePage() {
                   Message
                   <textarea name="message" required />
                 </label>
-                <button className="btn" type="submit">
-                  Send message
+                <label className="hp" aria-hidden="true">
+                  Website
+                  <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </label>
+                <button className="btn" type="submit" disabled={contactSending}>
+                  {contactSending ? "Sending…" : "Send message"}
                 </button>
                 <p className="note" id="msg" role="status">
                   {contactMsg}

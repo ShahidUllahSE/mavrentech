@@ -197,6 +197,12 @@ nav ul a:hover {
   background-position: 100% 0;
 }
 
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
 .btn.line {
   background: transparent;
   color: var(--tx);
@@ -544,6 +550,18 @@ form.contact-form {
   padding: 30px;
   display: grid;
   gap: 16px;
+}
+
+form.contact-form label.hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 label {
