@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/Reveal";
+import { submitWeb3FormsFromClient } from "@/lib/contact/web3forms-client";
 import {
   CONTACT_EMAIL,
   GAME_CATEGORIES,
@@ -400,32 +401,31 @@ export function HomePage() {
       return;
     }
 
+    if (website.trim()) {
+      setContactMsg("Thank you — your message was sent. We will get back to you soon.");
+      f.reset();
+      return;
+    }
+
     setContactSending(true);
     setContactMsg("Sending…");
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, subject, message, website }),
-      });
-      const data = (await res.json().catch(() => ({}))) as { error?: string };
+    const result = await submitWeb3FormsFromClient({
+      name,
+      email,
+      topic: subject,
+      message,
+    });
 
-      if (!res.ok) {
-        setContactMsg(
-          data.error ||
-            `Something went wrong. Please email us directly at ${CONTACT_EMAIL}.`,
-        );
-        return;
-      }
+    setContactSending(false);
 
-      setContactMsg("Thank you — your message was sent. We will get back to you soon.");
-      f.reset();
-    } catch {
-      setContactMsg(`Network error. Please try again or email ${CONTACT_EMAIL}.`);
-    } finally {
-      setContactSending(false);
+    if (!result.ok) {
+      setContactMsg(result.error);
+      return;
     }
+
+    setContactMsg("Thank you — your message was sent. We will get back to you soon.");
+    f.reset();
   };
 
   useEffect(() => {

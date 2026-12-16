@@ -1,4 +1,5 @@
 import type { ContactPayload } from "@/lib/contact/validate-contact";
+import { buildWeb3FormsBody } from "@/lib/contact/web3forms-client";
 
 const WEB3FORMS_URL = "https://api.web3forms.com/submit";
 
@@ -10,7 +11,9 @@ type Web3FormsResponse = {
 };
 
 export async function submitContactViaWeb3Forms(data: ContactPayload): Promise<SendResult> {
-  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+  const accessKey =
+    process.env.WEB3FORMS_ACCESS_KEY?.trim() ||
+    process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
   if (!accessKey) {
     return {
       ok: false,
@@ -19,8 +22,6 @@ export async function submitContactViaWeb3Forms(data: ContactPayload): Promise<S
     };
   }
 
-  const topic = data.subject || "Website enquiry";
-
   try {
     const res = await fetch(WEB3FORMS_URL, {
       method: "POST",
@@ -28,15 +29,17 @@ export async function submitContactViaWeb3Forms(data: ContactPayload): Promise<S
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: JSON.stringify({
-        access_key: accessKey,
-        name: data.name,
-        email: data.email,
-        subject: `Mavren website: ${topic}`,
-        message: data.message,
-        from_name: "Mavren website",
-        replyto: data.email,
-      }),
+      body: JSON.stringify(
+        buildWeb3FormsBody(
+          {
+            name: data.name,
+            email: data.email,
+            topic: data.subject,
+            message: data.message,
+          },
+          accessKey,
+        ),
+      ),
     });
 
     const json = (await res.json().catch(() => ({}))) as Web3FormsResponse;
