@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { sendContactEmail } from "@/lib/contact/send-contact-email";
+import { submitContactViaWeb3Forms } from "@/lib/contact/send-web3forms";
 import { isHoneypotOnly, parseContactBody } from "@/lib/contact/validate-contact";
 
 export const runtime = "nodejs";
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const result = await sendContactEmail(parsed.data);
+  const result = await submitContactViaWeb3Forms(parsed.data);
   if (!result.ok) {
     const status = result.code === "config" ? 503 : 502;
     return NextResponse.json({ error: result.error }, { status });

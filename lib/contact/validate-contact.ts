@@ -42,7 +42,7 @@ export function parseContactBody(
     data: {
       name,
       email,
-      subject: subject || "Website enquiry — Mavren",
+      subject: subject || "Website enquiry",
       message,
     },
   };

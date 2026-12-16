@@ -131,7 +131,7 @@ export function HomePage() {
   const [carouselHold, setCarouselHold] = useState(false);
   const [policyOpen, setPolicyOpen] = useState(false);
   const [contactMsg, setContactMsg] = useState(
-    "Fill in the form and we will email our team at info@mavrentech.com.",
+    "Send us a message — we reply to the email you enter below.",
   );
   const [contactSending, setContactSending] = useState(false);
   const [statsVisible, setStatsVisible] = useState(false);
@@ -868,8 +868,8 @@ export function HomePage() {
                   </label>
                 </div>
                 <label>
-                  Subject
-                  <input name="subject" autoComplete="off" />
+                  Topic
+                  <input name="subject" autoComplete="off" placeholder="e.g. Partnership, support" />
                 </label>
                 <label>
                   Message
