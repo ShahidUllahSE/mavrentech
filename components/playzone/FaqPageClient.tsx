@@ -3,12 +3,12 @@
 import "@/styles/playzone.css";
 import Link from "next/link";
 import {
+  ArrowLeft,
   ChevronDown,
   CircleHelp,
   CreditCard,
   Crown,
   Gamepad2,
-  Mail,
   Menu,
   Search,
   ShieldCheck,
@@ -17,7 +17,7 @@ import {
 import { useMemo, useState } from "react";
 import { FAQ_INITIAL_VISIBLE, FAQ_ITEMS, type FaqCategory } from "@/lib/playzone/faq-data";
 import { PlayzonePolicyMenu } from "@/components/playzone/PlayzonePolicyMenu";
-import { PlayzoneTextLogo } from "@/components/playzone/PlayzoneTextLogo";
+import { PlayzoneFaqHeaderLogo, PlayzoneFooterMark } from "@/components/playzone/PlayzoneTextLogo";
 import { PLAYZONE_URL } from "@/lib/site-data";
 
 const CATEGORIES: { id: FaqCategory; label: string; icon: typeof Sparkles }[] = [
@@ -28,10 +28,12 @@ const CATEGORIES: { id: FaqCategory; label: string; icon: typeof Sparkles }[] = 
   { id: "account", label: "Account & Security", icon: ShieldCheck },
 ];
 
+const FONT_STACK = "Inter, system-ui, -apple-system, sans-serif";
+
 export function FaqPageClient() {
   const [category, setCategory] = useState<FaqCategory>("all");
   const [query, setQuery] = useState("");
-  const [openId, setOpenId] = useState<string | null>("what-is-playzone");
+  const [openId, setOpenId] = useState<string | null>(null);
   const [visibleCount, setVisibleCount] = useState(FAQ_INITIAL_VISIBLE);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -51,8 +53,13 @@ export function FaqPageClient() {
   const displayed =
     query.trim() || category !== "all" ? items : items.slice(0, visibleCount);
 
+  const premiumHref = `${PLAYZONE_URL.replace(/\/$/, "")}/?action=subscription`;
+
   return (
-    <div className="min-h-screen w-full bg-[#050614] text-white flex flex-col font-sans select-none antialiased">
+    <div
+      className="min-h-screen w-full bg-[#050614] text-white flex flex-col font-sans select-none antialiased"
+      style={{ fontFamily: FONT_STACK }}
+    >
       <header className="sticky top-0 z-30 w-full bg-[#050614]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-6 py-3">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
@@ -61,21 +68,18 @@ export function FaqPageClient() {
               className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition cursor-pointer"
               title="Back to Home"
             >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="m12 19-7-7 7-7" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M19 12H5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <ArrowLeft className="w-4 h-4" aria-hidden />
             </Link>
             <Link href="/" className="flex flex-col">
-              <PlayzoneTextLogo size="sm" />
+              <PlayzoneFaqHeaderLogo />
             </Link>
           </div>
           <div className="flex items-center gap-2.5 sm:gap-3">
             <a
-              href={PLAYZONE_URL}
+              href={premiumHref}
               className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#A942FB] to-[#7c3aed] text-white text-xs font-bold hover:brightness-110 shadow-md shadow-purple-500/25 transition cursor-pointer"
             >
-              <Crown className="w-3.5 h-3.5" />
+              <Crown className="w-3.5 h-3.5" aria-hidden />
               <span>Go Premium</span>
             </a>
             <button
@@ -84,7 +88,7 @@ export function FaqPageClient() {
               className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-gray-300 hover:text-white transition cursor-pointer"
               aria-label="Open Menu"
             >
-              <Menu className="w-4 h-4" />
+              <Menu className="w-4 h-4" aria-hidden />
             </button>
           </div>
         </div>
@@ -93,7 +97,7 @@ export function FaqPageClient() {
       <main className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex flex-col">
         <div className="text-center flex flex-col items-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-bold mb-3 shadow-[0_0_15px_rgba(168,85,247,0.2)]">
-            <CircleHelp className="w-3.5 h-3.5 text-cyan-400" />
+            <CircleHelp className="w-3.5 h-3.5 text-cyan-400" aria-hidden />
             <span>Help Center & Support</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight">
@@ -109,7 +113,7 @@ export function FaqPageClient() {
 
           <div className="relative w-full max-w-xl mt-6">
             <div className="flex items-center bg-[#090e24] border border-white/15 focus-within:border-cyan-400 focus-within:shadow-[0_0_20px_rgba(0,209,255,0.25)] rounded-2xl px-4 py-3 transition">
-              <Search className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 shrink-0" />
+              <Search className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 shrink-0" aria-hidden />
               <input
                 type="text"
                 value={query}
@@ -117,19 +121,10 @@ export function FaqPageClient() {
                 placeholder="Search questions (e.g., JazzCash, downloads, lag, plans)..."
                 className="w-full bg-transparent pl-3 text-xs sm:text-sm text-white placeholder-gray-500 focus:outline-none"
               />
-              {query ? (
-                <button
-                  type="button"
-                  onClick={() => setQuery("")}
-                  className="text-gray-400 hover:text-white text-xs px-1"
-                >
-                  Clear
-                </button>
-              ) : null}
             </div>
           </div>
 
-          <div className="w-full flex items-center justify-start sm:justify-center gap-2 mt-5 overflow-x-auto pb-2">
+          <div className="w-full flex items-center justify-start sm:justify-center gap-2 mt-5 overflow-x-auto pb-2 scrollbar-none">
             {CATEGORIES.map((cat) => {
               const Icon = cat.icon;
               const active = category === cat.id;
@@ -147,7 +142,7 @@ export function FaqPageClient() {
                       : "bg-[#0d122d] text-gray-400 hover:text-white hover:bg-[#131b40] border border-white/5"
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${active ? "text-white" : "text-cyan-400"}`} />
+                  <Icon className={`w-3.5 h-3.5 ${active ? "text-white" : "text-cyan-400"}`} aria-hidden />
                   <span>{cat.label}</span>
                 </button>
               );
@@ -158,9 +153,11 @@ export function FaqPageClient() {
         <div className="mt-8 space-y-3">
           {displayed.length === 0 ? (
             <div className="text-center py-12 rounded-2xl bg-[#080c20]/60 border border-white/5">
-              <CircleHelp className="w-10 h-10 text-gray-600 mx-auto mb-2" />
+              <CircleHelp className="w-10 h-10 text-gray-600 mx-auto mb-2" aria-hidden />
               <p className="text-sm font-bold text-gray-300">No questions found</p>
-              <p className="text-xs text-gray-500 mt-1">Try searching for something else or select another category.</p>
+              <p className="text-xs text-gray-500 mt-1">
+                Try searching for something else or select another category.
+              </p>
               <button
                 type="button"
                 onClick={() => {
@@ -168,7 +165,7 @@ export function FaqPageClient() {
                   setCategory("all");
                   setVisibleCount(FAQ_INITIAL_VISIBLE);
                 }}
-                className="mt-4 px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-cyan-300 font-semibold transition"
+                className="mt-4 px-4 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-xs text-cyan-300 font-semibold transition cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -199,7 +196,7 @@ export function FaqPageClient() {
                             : "bg-white/5 text-gray-400 border border-white/5"
                         }`}
                       >
-                        <CircleHelp className="w-4 h-4" />
+                        <CircleHelp className="w-4 h-4" aria-hidden />
                       </div>
                       <div className="flex flex-col">
                         <span className="text-xs sm:text-[15px] font-bold text-white leading-snug">
@@ -217,7 +214,7 @@ export function FaqPageClient() {
                         open ? "rotate-180 bg-purple-500/20 text-purple-300" : "bg-white/5 text-gray-400"
                       }`}
                     >
-                      <ChevronDown className="w-4 h-4" />
+                      <ChevronDown className="w-4 h-4" aria-hidden />
                     </div>
                   </button>
                   {open ? (
@@ -241,38 +238,11 @@ export function FaqPageClient() {
           ) : null}
         </div>
 
-        <div className="mt-10 sm:mt-14 rounded-3xl bg-gradient-to-r from-[#140b2e] via-[#091129] to-[#071626] border border-purple-500/30 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_0_40px_rgba(110,40,240,0.2)]">
-          <div className="flex flex-col text-center md:text-left">
-            <span className="text-[10px] uppercase tracking-widest text-[#00D1FF] font-bold mb-1">
-              Need personalized assistance?
-            </span>
-            <h3 className="text-lg sm:text-2xl font-black text-white">Still have questions?</h3>
-            <p className="text-xs sm:text-sm text-gray-400 mt-1 max-w-md">
-              Our 24/7 gamer support team is here to help you with any subscription, billing, or game access
-              inquiry.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 shrink-0">
-            <a
-              href="mailto:support@playzone.pk"
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs sm:text-sm font-bold transition active:scale-95"
-            >
-              <Mail className="w-4 h-4 text-cyan-400" />
-              <span>Email Support</span>
-            </a>
-            <a
-              href={PLAYZONE_URL}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-[#A942FB] to-[#7c3aed] text-white text-xs sm:text-sm font-bold hover:brightness-110 shadow-lg shadow-purple-500/30 transition active:scale-95"
-            >
-              <Crown className="w-4 h-4" />
-              <span>View Plans</span>
-            </a>
-          </div>
-        </div>
-
-        <div className="mt-12 text-center text-xs text-gray-500 pb-6 flex flex-col items-center gap-2 opacity-80">
-          <PlayzoneTextLogo size="sm" />
-          <p className="text-[11px] text-gray-500">© {new Date().getFullYear()} PlayZone Pakistan. All rights reserved.</p>
+        <div className="mt-12 text-center text-xs text-gray-500 pb-6 flex flex-col items-center">
+          <PlayzoneFooterMark />
+          <p className="text-[11px] text-gray-500 mt-1">
+            © {new Date().getFullYear()} PlayZone Pakistan. All rights reserved.
+          </p>
         </div>
       </main>
 

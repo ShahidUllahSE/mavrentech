@@ -39,6 +39,30 @@ export function PlayzoneTextLogo({
   );
 }
 
+/** FAQ header brand (reference /faq top bar — left-aligned, tagline desktop only) */
+export function PlayzoneFaqHeaderLogo() {
+  return (
+    <>
+      <div className="text-lg sm:text-xl font-black tracking-wider leading-none">
+        PLAY
+        <span
+          className="italic ml-0.5"
+          style={{
+            background: GRADIENT_SECOND,
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+          }}
+        >
+          ZONE
+        </span>
+      </div>
+      <span className="text-[9px] text-gray-400 font-medium tracking-wide mt-0.5 hidden sm:block">
+        Play Instantly. No Downloads. Just Fun.
+      </span>
+    </>
+  );
+}
+
 export function PlayzoneFooterMark() {
   return (
     <div className="text-sm font-bold text-gray-400">

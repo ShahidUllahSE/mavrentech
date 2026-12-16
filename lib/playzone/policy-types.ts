@@ -16,7 +16,11 @@ export type PolicyIconName =
   | "cookie"
   | "mail"
   | "megaphone"
-  | "rotate-ccw";
+  | "rotate-ccw"
+  | "building-2"
+  | "settings"
+  | "chart-column"
+  | "refresh-cw";
 
 export type PolicySection = {
   id: string;

@@ -31,10 +31,10 @@ export const TERMS_FEATURE_PILLS = [
   {
     title: "Your Rights",
     desc: "Transparent and fair use.",
-    ring: "border-[#f472b6]/50",
-    glow: "shadow-[0_0_18px_rgba(244,114,182,0.35)]",
-    bg: "bg-[#2a0f24]",
-    iconClass: "text-[#f472b6]",
+    ring: "border-[#f87171]/50",
+    glow: "shadow-[0_0_18px_rgba(248,113,113,0.35)]",
+    bg: "bg-[#2a1018]",
+    iconClass: "text-[#f87171]",
     icon: "lock" as const,
   },
 ];
@@ -155,8 +155,8 @@ export const TERMS_SECTIONS: PolicySection[] = [
     summary: "When and how refunds are given.",
     paragraphs: [],
     refund: true,
-    icon: "rotate-ccw",
-    iconBox: "bg-[#2a1f0c] border-[#fbbf24]/30 shadow-[0_0_12px_rgba(251,191,36,0.4)] text-[#fbbf24]",
-    badge: "bg-[#d97706]",
+    icon: "credit-card",
+    iconBox: "bg-[#0c1e34] border-[#38bdf8]/30 shadow-[0_0_12px_rgba(56,189,248,0.35)] text-[#38bdf8]",
+    badge: "bg-[#0284c7]",
   },
 ];

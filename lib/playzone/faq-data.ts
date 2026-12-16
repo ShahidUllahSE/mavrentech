@@ -95,6 +95,13 @@ export const FAQ_ITEMS: FaqItem[] = [
       "When you are logged in to your PlayZone account, your game progress, high scores, achievements, and favourite games are automatically synchronized to your profile and accessible across all your devices.",
   },
   {
+    id: "linked-devices",
+    category: "account",
+    question: "How many devices can I link to my account?",
+    answer:
+      'You can link up to 5 devices (phones, tablets, PCs) to your PlayZone profile. Head over to the side menu and click "Linked Devices" to view and manage all active sessions.',
+  },
+  {
     id: "free-games",
     category: "general",
     question: "Can I try games for free before subscribing?",

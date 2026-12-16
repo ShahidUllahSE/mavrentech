@@ -1,4 +1,6 @@
 import {
+  Building2,
+  ChartColumn,
   Clock,
   Cookie,
   Copyright,
@@ -10,8 +12,10 @@ import {
   Lock,
   Mail,
   Megaphone,
+  RefreshCw,
   RotateCcw,
   Server,
+  Settings,
   Share2,
   Shield,
   ShieldCheck,
@@ -40,15 +44,21 @@ const MAP: Record<PolicyIconName, React.ComponentType<LucideProps>> = {
   mail: Mail,
   megaphone: Megaphone,
   "rotate-ccw": RotateCcw,
+  "building-2": Building2,
+  settings: Settings,
+  "chart-column": ChartColumn,
+  "refresh-cw": RefreshCw,
 };
 
 export function PolicyIcon({
   name,
   className,
+  strokeWidth = 2.2,
 }: {
   name: PolicyIconName;
   className?: string;
+  strokeWidth?: number;
 }) {
   const Icon = MAP[name];
-  return <Icon className={className} aria-hidden />;
+  return <Icon className={className} strokeWidth={strokeWidth} aria-hidden />;
 }
