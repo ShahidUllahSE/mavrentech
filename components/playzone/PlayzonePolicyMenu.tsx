@@ -132,16 +132,16 @@ export function PlayzonePolicyMenu({ open, onClose }: PlayzonePolicyMenuProps) {
       >
         <div className="shrink-0 px-6 pt-5 pb-2 flex items-center justify-between relative z-20">
           <div className="text-2xl font-black tracking-wider leading-none">
-            PLAY
+            MAVREN
             <span
-              className="italic ml-0.5"
+              className="italic ml-1 pr-1.5 inline-block"
               style={{
                 background: GRADIENT_ZONE,
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}
             >
-              ZONE
+              TECH
             </span>
           </div>
           <button

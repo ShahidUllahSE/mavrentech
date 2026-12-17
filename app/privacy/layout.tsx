@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 
 export const metadata: Metadata = {
-  title: "PlayZone — Your next obsession is waiting",
-  description: "Discover and play the best browser games on PlayZone.",
+  title: "Mavren Tech — Privacy Policy",
+  description: "Read the Privacy Policy for using Mavren Tech.",
 };
 
 export const viewport: Viewport = {

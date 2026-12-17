@@ -45,9 +45,9 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     id: "who-we-are",
     num: 1,
     title: "Who We Are",
-    summary: "Information about Playzone and our operator.",
+    summary: "Information about Mavren Tech and our operator.",
     paragraphs: [
-      "PlayZone is an instant-play gaming platform operated for users in Pakistan and other supported regions. This Privacy Policy applies to our website, apps, and related services where PlayZone is offered. When we say “we”, “us”, or “PlayZone”, we mean the operator responsible for providing the PlayZone service.",
+      "Mavren Tech is an instant-play gaming platform operated for users in Pakistan and other supported regions. This Privacy Policy applies to our website, apps, and related services where Mavren Tech is offered. When we say “we”, “us”, or “Mavren Tech”, we mean the operator responsible for providing the Mavren Tech service.",
     ],
     icon: "building-2",
     iconBox:
@@ -60,7 +60,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     title: "Information We Collect",
     summary: "Details about the information we collect from you.",
     paragraphs: [
-      "We may collect account details such as mobile number (MSISDN), session and device information, subscription and billing status from payment partners, gameplay activity (for example plays and time spent), support messages you send us, and technical logs needed to run and secure the service. We collect only what is needed to provide and improve PlayZone.",
+      "We may collect account details such as mobile number (MSISDN), session and device information, subscription and billing status from payment partners, gameplay activity (for example plays and time spent), support messages you send us, and technical logs needed to run and secure the service. We collect only what is needed to provide and improve Mavren Tech.",
     ],
     icon: "database",
     iconBox:
@@ -84,9 +84,9 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     id: "analytics",
     num: 4,
     title: "Analytics & Service Improvement",
-    summary: "How we analyse usage to make Playzone better.",
+    summary: "How we analyse usage to make Mavren Tech better.",
     paragraphs: [
-      "We analyse aggregated and individual usage data such as game plays, clicks, and session duration to understand what works, fix issues, and improve performance, catalogue quality, and product features. Analytics help us keep PlayZone fast, stable, and enjoyable.",
+      "We analyse aggregated and individual usage data such as game plays, clicks, and session duration to understand what works, fix issues, and improve performance, catalogue quality, and product features. Analytics help us keep Mavren Tech fast, stable, and enjoyable.",
     ],
     icon: "chart-column",
     iconBox:
@@ -99,7 +99,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     title: "Advertising",
     summary: "Information about in-app advertising.",
     paragraphs: [
-      "Depending on your plan and experience, limited promotional content may appear on PlayZone. We do not sell your personal information. Where advertising partners are used, they may process limited technical or contextual data under their own policies. Subscribers may receive fewer or no ads according to plan benefits.",
+      "Depending on your plan and experience, limited promotional content may appear on Mavren Tech. We do not sell your personal information. Where advertising partners are used, they may process limited technical or contextual data under their own policies. Subscribers may receive fewer or no ads according to plan benefits.",
     ],
     icon: "megaphone",
     iconBox:
@@ -112,7 +112,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     title: "Information Sharing",
     summary: "When and how we may share your information.",
     paragraphs: [
-      "We may share information with payment partners (such as JazzCash) to process charges, with service providers who help us host, secure, or operate PlayZone, and when required by law or to protect rights, safety, and integrity of the platform. We do not sell your personal data.",
+      "We may share information with payment partners (such as JazzCash) to process charges, with service providers who help us host, secure, or operate Mavren Tech, and when required by law or to protect rights, safety, and integrity of the platform. We do not sell your personal data.",
     ],
     icon: "share-2",
     iconBox:
@@ -138,7 +138,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     title: "Data Security",
     summary: "How we protect your information.",
     paragraphs: [
-      "We use reasonable technical and organisational measures to protect your information, including secure transport, access controls, and monitoring for abuse. No method of transmission or storage is 100% secure, but we work to protect PlayZone against unauthorised access and misuse.",
+      "We use reasonable technical and organisational measures to protect your information, including secure transport, access controls, and monitoring for abuse. No method of transmission or storage is 100% secure, but we work to protect Mavren Tech against unauthorised access and misuse.",
     ],
     icon: "shield",
     iconBox:
@@ -151,7 +151,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     title: "Data Retention",
     summary: "How long we keep your information.",
     paragraphs: [
-      "We keep information for as long as needed to provide the service, maintain your account and subscription history, meet legal, tax, and dispute requirements, and improve PlayZone. When data is no longer needed, we delete or anonymise it where practical.",
+      "We keep information for as long as needed to provide the service, maintain your account and subscription history, meet legal, tax, and dispute requirements, and improve Mavren Tech. When data is no longer needed, we delete or anonymise it where practical.",
     ],
     icon: "clock",
     iconBox:
@@ -164,7 +164,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     title: "Your Choices",
     summary: "Options available to you.",
     paragraphs: [
-      "Depending on your account and local law, you may request access to or correction of your information, manage linked devices, cancel a subscription where available, or contact support to update preferences. Some data must be retained for billing or legal reasons even after you stop using PlayZone.",
+      "Depending on your account and local law, you may request access to or correction of your information, manage linked devices, cancel a subscription where available, or contact support to update preferences. Some data must be retained for billing or legal reasons even after you stop using Mavren Tech.",
     ],
     icon: "user",
     iconBox:
@@ -177,7 +177,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     title: "Children's Privacy",
     summary: "Information about children's privacy.",
     paragraphs: [
-      "PlayZone is not directed at children under the age of majority without parental or guardian involvement. If you believe we have collected information from a child inappropriately, contact us and we will take reasonable steps to review and delete it where required.",
+      "Mavren Tech is not directed at children under the age of majority without parental or guardian involvement. If you believe we have collected information from a child inappropriately, contact us and we will take reasonable steps to review and delete it where required.",
     ],
     icon: "users",
     iconBox:
@@ -203,7 +203,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     title: "Changes to This Privacy Policy",
     summary: "How we may update this policy.",
     paragraphs: [
-      "We may update this Privacy Policy from time to time. When we make material changes, we will update the “Last updated” date on this page and, where appropriate, provide additional notice in the product. Continued use of PlayZone after changes means you accept the updated policy.",
+      "We may update this Privacy Policy from time to time. When we make material changes, we will update the “Last updated” date on this page and, where appropriate, provide additional notice in the product. Continued use of Mavren Tech after changes means you accept the updated policy.",
     ],
     icon: "refresh-cw",
     iconBox:
@@ -216,7 +216,7 @@ export const PRIVACY_SECTIONS: PolicySection[] = [
     title: "Contact Us",
     summary: "How to get in touch with us.",
     paragraphs: [
-      "For privacy questions or requests, contact PlayZone support at support@playzone.pk (or the support channel shown in the app) and include your registered mobile number so we can verify and respond promptly.",
+      "For privacy questions or requests, contact Mavren Tech support at info@mavrentech.com (or the support channel shown in the app) and include your registered mobile number so we can verify and respond promptly.",
     ],
     icon: "mail",
     iconBox:

@@ -44,9 +44,9 @@ export const TERMS_SECTIONS: PolicySection[] = [
     id: "acceptance",
     num: 1,
     title: "Acceptance of Terms",
-    summary: "By using Playzone, you agree to these Terms & Conditions.",
+    summary: "By using Mavren Tech, you agree to these Terms & Conditions.",
     paragraphs: [
-      "By accessing or using PlayZone (including our website, apps, and games), you confirm that you have read, understood, and agree to be bound by these Terms & Conditions. If you do not agree, please do not use PlayZone. We may update these terms from time to time; continued use after changes means you accept the updated terms.",
+      "By accessing or using Mavren Tech (including our website, apps, and games), you confirm that you have read, understood, and agree to be bound by these Terms & Conditions. If you do not agree, please do not use Mavren Tech. We may update these terms from time to time; continued use after changes means you accept the updated terms.",
     ],
     icon: "file-text",
     iconBox: "bg-[#1a1240] border-[#a855f7]/30 shadow-[0_0_12px_rgba(168,85,247,0.35)] text-[#c084fc]",
@@ -55,10 +55,10 @@ export const TERMS_SECTIONS: PolicySection[] = [
   {
     id: "about",
     num: 2,
-    title: "About Playzone",
+    title: "About Mavren Tech",
     summary: "Information about our platform, services and games.",
     paragraphs: [
-      "PlayZone is an instant-play gaming platform that lets you play curated games in your browser without downloads or installs. Services may include game catalogues, favourites, subscriptions, linked devices, and related features. Features may vary by device, region, and subscription status.",
+      "Mavren Tech is an instant-play gaming platform that lets you play curated games in your browser without downloads or installs. Services may include game catalogues, favourites, subscriptions, linked devices, and related features. Features may vary by device, region, and subscription status.",
     ],
     icon: "gamepad-2",
     iconBox: "bg-[#0c1e34] border-[#38bdf8]/30 shadow-[0_0_12px_rgba(56,189,248,0.35)] text-[#38bdf8]",
@@ -68,9 +68,9 @@ export const TERMS_SECTIONS: PolicySection[] = [
     id: "eligibility",
     num: 3,
     title: "Eligibility",
-    summary: "Age requirements and eligibility to use Playzone.",
+    summary: "Age requirements and eligibility to use Mavren Tech.",
     paragraphs: [
-      "You must be legally able to enter into these Terms in your country. If you are under the age of majority, you may use PlayZone only with permission from a parent or legal guardian who accepts these Terms on your behalf. You are responsible for ensuring your use complies with local laws.",
+      "You must be legally able to enter into these Terms in your country. If you are under the age of majority, you may use Mavren Tech only with permission from a parent or legal guardian who accepts these Terms on your behalf. You are responsible for ensuring your use complies with local laws.",
     ],
     icon: "users",
     iconBox: "bg-[#0c2418] border-[#4ade80]/30 shadow-[0_0_12px_rgba(74,222,128,0.35)] text-[#4ade80]",
@@ -91,7 +91,7 @@ export const TERMS_SECTIONS: PolicySection[] = [
   {
     id: "subscription",
     num: 5,
-    title: "Playzone Subscription",
+    title: "Mavren Tech Subscription",
     summary: "Details about our subscription plans, payments and renewals.",
     paragraphs: [
       "Paid plans unlock premium access according to the plan you select (for example monthly or multi-month). Benefits, pricing, and duration are shown at checkout. Unless stated otherwise, subscriptions renew according to the selected plan and billing partner rules. You may cancel according to the cancellation options available in your account or by contacting support; access typically continues until the end of the paid period.",
@@ -118,7 +118,7 @@ export const TERMS_SECTIONS: PolicySection[] = [
     title: "Games & Digital Content",
     summary: "Our games, content and your use of them.",
     paragraphs: [
-      "Games and digital content on PlayZone are licensed for personal, non-commercial entertainment use only. Availability may change. Some titles are provided by third parties and remain subject to their rights. You may not copy, reverse engineer, redistribute, or commercially exploit games or related assets unless expressly allowed by law.",
+      "Games and digital content on Mavren Tech are licensed for personal, non-commercial entertainment use only. Availability may change. Some titles are provided by third parties and remain subject to their rights. You may not copy, reverse engineer, redistribute, or commercially exploit games or related assets unless expressly allowed by law.",
     ],
     icon: "gamepad-2",
     iconBox: "bg-[#0c1e34] border-[#22d3ee]/30 shadow-[0_0_12px_rgba(34,211,238,0.35)] text-[#22d3ee]",
@@ -128,9 +128,9 @@ export const TERMS_SECTIONS: PolicySection[] = [
     id: "acceptable-use",
     num: 8,
     title: "Acceptable Use",
-    summary: "Activities that are not allowed on Playzone.",
+    summary: "Activities that are not allowed on Mavren Tech.",
     paragraphs: [
-      "You agree not to misuse PlayZone. Prohibited activities include hacking, cheating, scraping, abusing billing systems, harassing others, uploading malware, attempting unauthorized access, or using the service in any unlawful or harmful way. We may investigate violations and suspend or terminate access without notice where needed to protect users and the platform.",
+      "You agree not to misuse Mavren Tech. Prohibited activities include hacking, cheating, scraping, abusing billing systems, harassing others, uploading malware, attempting unauthorized access, or using the service in any unlawful or harmful way. We may investigate violations and suspend or terminate access without notice where needed to protect users and the platform.",
     ],
     icon: "shield",
     iconBox: "bg-[#2a1018] border-[#fb7185]/30 shadow-[0_0_12px_rgba(251,113,133,0.35)] text-[#fb7185]",
@@ -142,7 +142,7 @@ export const TERMS_SECTIONS: PolicySection[] = [
     title: "Intellectual Property",
     summary: "Ownership of content, trademarks and rights.",
     paragraphs: [
-      "PlayZone name, logos, UI, branding, and original content are owned by PlayZone or its licensors. Third-party game titles, characters, and trademarks belong to their respective owners. Nothing in these Terms transfers ownership of intellectual property to you. Unauthorized use of our marks or content is prohibited.",
+      "Mavren Tech name, logos, UI, branding, and original content are owned by Mavren Tech or its licensors. Third-party game titles, characters, and trademarks belong to their respective owners. Nothing in these Terms transfers ownership of intellectual property to you. Unauthorized use of our marks or content is prohibited.",
     ],
     icon: "copyright",
     iconBox: "bg-[#0c2418] border-[#4ade80]/30 shadow-[0_0_12px_rgba(74,222,128,0.35)] text-[#4ade80]",
