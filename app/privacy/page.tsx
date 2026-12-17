@@ -6,7 +6,7 @@ export default function PrivacyPage() {
     <PolicyDocumentPage
       titleLine1="Privacy"
       titleLine2="Policy"
-      description="Your privacy is important to us. This Privacy Policy explains how we collect, use and protect your information on Playzone."
+      description="Your privacy is important to us. This Privacy Policy explains how we collect, use and protect your information on Mavren Tech."
       featurePills={PRIVACY_FEATURE_PILLS}
       sections={PRIVACY_SECTIONS}
       sectionAnchors={false}

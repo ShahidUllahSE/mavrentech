@@ -19,7 +19,7 @@ import { useMemo, useState } from "react";
 import { FAQ_INITIAL_VISIBLE, FAQ_ITEMS, type FaqCategory } from "@/lib/playzone/faq-data";
 import { PlayzonePolicyMenu } from "@/components/playzone/PlayzonePolicyMenu";
 import { PlayzoneFaqHeaderLogo, PlayzoneFooterMark } from "@/components/playzone/PlayzoneTextLogo";
-import { PLAYZONE_URL } from "@/lib/site-data";
+import { CONTACT_EMAIL, PLAYZONE_URL } from "@/lib/site-data";
 
 const CATEGORIES: { id: FaqCategory; label: string; icon: typeof Sparkles }[] = [
   { id: "all", label: "All FAQs", icon: Sparkles },
@@ -30,7 +30,7 @@ const CATEGORIES: { id: FaqCategory; label: string; icon: typeof Sparkles }[] = 
 ];
 
 const FONT_STACK = "Inter, system-ui, -apple-system, sans-serif";
-const SUPPORT_EMAIL = "support@playzone.pk";
+const SUPPORT_EMAIL = CONTACT_EMAIL;
 
 export function FaqPageClient() {
   const [category, setCategory] = useState<FaqCategory>("all");
@@ -113,7 +113,7 @@ export function FaqPageClient() {
           </h1>
 
           <p className="text-xs sm:text-sm text-gray-400 max-w-lg mt-2 leading-relaxed">
-            Everything you need to know about PlayZone games, subscriptions in Pakistan, devices,
+            Everything you need to know about Mavren Tech games, subscriptions in Pakistan, devices,
             and instant cloud play.
           </p>
 
@@ -295,7 +295,7 @@ export function FaqPageClient() {
         <div className="mt-12 text-center text-xs text-gray-500 pb-6 flex flex-col items-center">
           <PlayzoneFooterMark />
           <p className="text-[11px] text-gray-500 mt-1">
-            © 2026 PlayZone Pakistan. All rights reserved.
+            © 2026 Mavren Tech Pakistan. All rights reserved.
           </p>
         </div>
       </main>

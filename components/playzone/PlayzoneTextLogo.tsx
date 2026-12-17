@@ -4,7 +4,6 @@ const GRADIENT_SECOND =
 export function PlayzoneTextLogo({
   size = "md",
 }: {
-  /** header = policy page top bar (reference 8120/terms) */
   size?: "sm" | "md" | "header";
 }) {
   const title =
@@ -22,38 +21,38 @@ export function PlayzoneTextLogo({
   return (
     <div className="flex flex-col items-center text-center">
       <div className={title}>
-        PLAY
+        MAVREN
         <span
-          className="italic ml-0.5"
+          className="italic ml-1 pr-1.5 inline-block"
           style={{
             background: GRADIENT_SECOND,
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
           }}
         >
-          ZONE
+          TECH
         </span>
       </div>
-      <span className={tagline}>Play instantly. No downloads. Just fun.</span>
+      <span className={tagline}>Play Instantly. No Downloads. Just Fun.</span>
     </div>
   );
 }
 
-/** FAQ header brand (reference /faq top bar — left-aligned, tagline desktop only) */
+/** FAQ header brand — left-aligned, tagline desktop only */
 export function PlayzoneFaqHeaderLogo() {
   return (
     <>
       <div className="text-lg sm:text-xl font-black tracking-wider leading-none">
-        PLAY
+        MAVREN
         <span
-          className="italic ml-0.5"
+          className="italic ml-1 pr-1.5 inline-block"
           style={{
             background: GRADIENT_SECOND,
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
           }}
         >
-          ZONE
+          TECH
         </span>
       </div>
       <span className="text-[9px] text-gray-400 font-medium tracking-wide mt-0.5 hidden sm:block">
@@ -66,16 +65,16 @@ export function PlayzoneFaqHeaderLogo() {
 export function PlayzoneFooterMark() {
   return (
     <div className="text-sm font-bold text-gray-400">
-      PLAY
+      MAVREN
       <span
-        className="italic ml-0.5"
+        className="italic ml-1 pr-1 inline-block"
         style={{
           background: GRADIENT_SECOND,
           WebkitBackgroundClip: "text",
           WebkitTextFillColor: "transparent",
         }}
       >
-        ZONE
+        TECH
       </span>
     </div>
   );

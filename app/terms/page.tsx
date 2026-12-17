@@ -6,7 +6,7 @@ export default function TermsPage() {
     <PolicyDocumentPage
       titleLine1="Terms &"
       titleLine2="Conditions"
-      description="Please read these Terms & Conditions carefully before using Playzone."
+      description="Please read these Terms & Conditions carefully before using Mavren Tech."
       featurePills={TERMS_FEATURE_PILLS}
       sections={TERMS_SECTIONS}
       defaultOpenId="refund"

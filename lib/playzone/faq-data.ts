@@ -13,9 +13,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "what-is-playzone",
     category: "general",
-    question: "What is PlayZone and how does it work?",
+    question: "What is Mavren Tech and how does it work?",
     answer:
-      "PlayZone is Pakistan’s premier cloud and instant web-gaming portal. You can instantly play over 50+ curated premium titles directly in your browser on smartphones, tablets, laptops, and PCs without downloading or installing large game files.",
+      "Mavren Tech is Pakistan’s premier cloud and instant web-gaming portal. You can instantly play over 50+ curated premium titles directly in your browser on smartphones, tablets, laptops, and PCs without downloading or installing large game files.",
     popular: true,
   },
   {
@@ -23,7 +23,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "general",
     question: "Do I really not need to download or install games?",
     answer:
-      "Yes! Every game on PlayZone runs instantly via lightweight web and cloud streaming technology. Just tap or click any game, and you will be playing in seconds without taking up precious storage on your phone or computer.",
+      "Yes! Every game on Mavren Tech runs instantly via lightweight web and cloud streaming technology. Just tap or click any game, and you will be playing in seconds without taking up precious storage on your phone or computer.",
     popular: true,
   },
   {
@@ -31,7 +31,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "gameplay",
     question: "Which devices and browsers are supported?",
     answer:
-      "PlayZone is compatible with almost every modern web browser including Google Chrome, Safari, Samsung Internet, Microsoft Edge, and Firefox on Android, iOS (iPhone/iPad), Windows, macOS, and smart TVs.",
+      "Mavren Tech is compatible with almost every modern web browser including Google Chrome, Safari, Samsung Internet, Microsoft Edge, and Firefox on Android, iOS (iPhone/iPad), Windows, macOS, and smart TVs.",
     popular: true,
   },
   {
@@ -60,9 +60,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "unsubscribe-contact",
     category: "subscription",
-    question: "How do I unsubscribe from PlayZone?",
+    question: "How do I unsubscribe from Mavren Tech?",
     answer:
-      "To unsubscribe, email us at contact@playzone.com.pk with your registered mobile number. Our team will process your request promptly.",
+      "To unsubscribe, email us at info@mavrentech.com with your registered mobile number. Our team will process your request promptly.",
     popular: true,
   },
   {
@@ -70,7 +70,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "subscription",
     question: "Do you offer refunds?",
     answer:
-      "PlayZone does not offer a refund policy. Once a subscription payment is completed, charges are non-refundable.",
+      "Mavren Tech does not offer a refund policy. Once a subscription payment is completed, charges are non-refundable.",
     popular: true,
   },
   {
@@ -78,7 +78,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "gameplay",
     question: "What internet connection do I need?",
     answer:
-      "PlayZone is optimized for mobile data networks (3G, 4G, 5G) as well as broadband and Wi-Fi. For standard games, a stable connection of 2-5 Mbps is plenty for smooth, lag-free gameplay.",
+      "Mavren Tech is optimized for mobile data networks (3G, 4G, 5G) as well as broadband and Wi-Fi. For standard games, a stable connection of 2-5 Mbps is plenty for smooth, lag-free gameplay.",
   },
   {
     id: "controllers-support",
@@ -92,21 +92,21 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: "account",
     question: "How is my game progress and high scores saved?",
     answer:
-      "When you are logged in to your PlayZone account, your game progress, high scores, achievements, and favourite games are automatically synchronized to your profile and accessible across all your devices.",
+      "When you are logged in to your Mavren Tech account, your game progress, high scores, achievements, and favourite games are automatically synchronized to your profile and accessible across all your devices.",
   },
   {
     id: "linked-devices",
     category: "account",
     question: "How many devices can I link to my account?",
     answer:
-      'You can link up to 5 devices (phones, tablets, PCs) to your PlayZone profile. Head over to the side menu and click "Linked Devices" to view and manage all active sessions.',
+      'You can link up to 5 devices (phones, tablets, PCs) to your Mavren Tech profile. Head over to the side menu and click "Linked Devices" to view and manage all active sessions.',
   },
   {
     id: "free-games",
     category: "general",
     question: "Can I try games for free before subscribing?",
     answer:
-      "Yes! PlayZone offers free trial sessions for select games so you can experience the speed, graphics, and gameplay before choosing a premium plan.",
+      "Yes! Mavren Tech offers free trial sessions for select games so you can experience the speed, graphics, and gameplay before choosing a premium plan.",
   },
   {
     id: "login-without-password",
@@ -117,5 +117,5 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-/** Reference /faq shows full list (14 items) without “show more”. */
-export const FAQ_INITIAL_VISIBLE = 14;
+/** Matches reference /faq initial 6 items + "Show all 14 questions" button. */
+export const FAQ_INITIAL_VISIBLE = 6;

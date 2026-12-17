@@ -9,20 +9,15 @@ export function PolicyAccordionItem({
   section,
   open,
   onToggle,
-  sectionAnchors,
 }: {
   section: PolicySection;
   open: boolean;
   onToggle: () => void;
-  sectionAnchors?: boolean;
 }) {
   return (
     <div
-      {...(sectionAnchors ? { id: section.id } : {})}
       data-term-id={section.id}
       className={`rounded-2xl border transition-all duration-200 ${
-        sectionAnchors ? "scroll-mt-24 " : ""
-      }${
         open
           ? "bg-[#11172f] border-purple-500/40 shadow-[0_0_24px_rgba(168,85,247,0.18)]"
           : "bg-[#0b1024] border-white/[0.05] hover:border-white/10 hover:bg-[#0e142c]"
@@ -87,12 +82,10 @@ export function PolicyAccordionList({
   sections,
   openId,
   onOpenId,
-  sectionAnchors = true,
 }: {
   sections: PolicySection[];
   openId: string | null;
   onOpenId: (id: string | null) => void;
-  sectionAnchors?: boolean;
 }) {
   return (
     <>
@@ -102,7 +95,6 @@ export function PolicyAccordionList({
           section={section}
           open={openId === section.id}
           onToggle={() => onOpenId(openId === section.id ? null : section.id)}
-          sectionAnchors={sectionAnchors}
         />
       ))}
     </>
